@@ -484,6 +484,10 @@ class AppController:
             elif choice == '8': self._forecast_interval()
             elif choice == '9': self._run_optimization()
             elif choice == '0':
+                # Автосохранение перед выходом
+                if self.samples:
+                    self.data_mgr.save_to_json(self.samples, 'data_products_saved.json')
+                    print("Данные автоматически сохранены.")
                 print("Завершение работы...")
                 break
             else:
